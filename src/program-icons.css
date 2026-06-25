@@ -1,0 +1,293 @@
+/* Program Icons Enhancement Styles */
+
+/* Улучшенный контейнер иконок */
+.service-button .icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(64, 64, 64, 0.8),
+    rgba(45, 45, 45, 0.8)
+  );
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  width: 75px;
+  height: 75px;
+  margin-bottom: 15px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Фон под иконкой */
+.service-button .icon-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 211, 0, 0.05),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Подсветка при наведении */
+.service-button:not(:disabled):hover .icon-wrapper {
+  transform: translateY(-5px);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.service-button:not(:disabled):hover .icon-wrapper::before {
+  opacity: 1;
+}
+
+/* Стили иконок FontAwesome */
+.service-button .icon-wrapper svg {
+  width: 60%;
+  height: 60%;
+  color: var(--accent-yellow);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+/* Увеличиваем контрастность для лучшей видимости */
+.service-button:not(:disabled):hover .icon-wrapper svg {
+  color: var(--accent-yellow);
+  transform: scale(1.1);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+}
+
+/* Активная кнопка */
+.service-button.active .icon-wrapper {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 211, 0, 0.8),
+    rgba(230, 190, 0, 0.8)
+  );
+  box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.2),
+    0 8px 20px rgba(255, 211, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+.service-button.active .icon-wrapper svg {
+  color: var(--text-on-accent);
+  transform: scale(1.1);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Эффект нажатия */
+.service-button:active:not(:disabled) .icon-wrapper {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2), 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.1s ease;
+}
+
+/* Улучшения для разных категорий программ */
+/* Для программ с водой */
+.service-button .icon-wrapper svg[data-icon="shower"],
+.service-button .icon-wrapper svg[data-icon="tint"],
+.service-button .icon-wrapper svg[data-icon="droplet"],
+.service-button .icon-wrapper svg[data-icon="glass-water"] {
+  color: #64b5f6;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="shower"],
+.service-button.active .icon-wrapper svg[data-icon="tint"],
+.service-button.active .icon-wrapper svg[data-icon="droplet"],
+.service-button.active .icon-wrapper svg[data-icon="glass-water"] {
+  color: #0d47a1;
+}
+
+/* Для программ с пеной */
+.service-button .icon-wrapper svg[data-icon="soap"],
+.service-button .icon-wrapper svg[data-icon="spray-can"],
+.service-button .icon-wrapper svg[data-icon="spray-can-sparkles"] {
+  color: #81d4fa;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="soap"],
+.service-button.active .icon-wrapper svg[data-icon="spray-can"],
+.service-button.active .icon-wrapper svg[data-icon="spray-can-sparkles"] {
+  color: #01579b;
+}
+
+/* Для программ с воском и защитой */
+.service-button .icon-wrapper svg[data-icon="shield-alt"] {
+  color: #ffb74d;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="shield-alt"] {
+  color: #e65100;
+}
+
+/* Для полировки и блеска */
+.service-button .icon-wrapper svg[data-icon="sparkles"],
+.service-button .icon-wrapper svg[data-icon="magic"] {
+  color: #ffee58;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="sparkles"],
+.service-button.active .icon-wrapper svg[data-icon="magic"] {
+  color: #f57f17;
+}
+
+/* Для инструментов и дисков */
+.service-button .icon-wrapper svg[data-icon="wrench"] {
+  color: #90caf9;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="wrench"] {
+  color: #0d47a1;
+}
+
+/* Для сушки и воздуха */
+.service-button .icon-wrapper svg[data-icon="wind"] {
+  color: #b3e5fc;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="wind"] {
+  color: #01579b;
+}
+
+/* Для высокого давления */
+.service-button .icon-wrapper svg[data-icon="gauge"] {
+  color: #f48fb1;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="gauge"] {
+  color: #c2185b;
+}
+
+/* Для пены и нано-шампуня */
+.service-button .icon-wrapper svg[data-icon="brush"] {
+  color: #ce93d8;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="brush"] {
+  color: #7b1fa2;
+}
+
+/* Для холодных программ */
+.service-button .icon-wrapper svg[data-icon="snowflake"] {
+  color: #80deea;
+}
+
+.service-button.active .icon-wrapper svg[data-icon="snowflake"] {
+  color: #006064;
+}
+
+/* Отзывчивая адаптация размеров */
+@media (min-height: 900px) {
+  .service-button .icon-wrapper {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+@media (min-height: 1200px) {
+  .service-button .icon-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .service-button .icon-wrapper svg {
+    width: 65%;
+    height: 65%;
+  }
+}
+
+/* Анимации для активных программ */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 211, 0, 0.5),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 211, 0, 0.8),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 211, 0, 0.5),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.service-button.active .icon-wrapper {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Стили для неактивных кнопок */
+.service-button:disabled .icon-wrapper {
+  opacity: 0.5;
+  filter: grayscale(70%);
+}
+
+/* Улучшенный фокус для клавиатурной навигации */
+.service-button:focus-visible {
+  outline: 3px solid var(--accent-yellow);
+  outline-offset: 3px;
+}
+/* Horizontal layout for program buttons with icons on the left */
+.service-button {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 20px 25px;
+  gap: 20px;
+  min-height: 120px;
+}
+
+/* Adjust icon wrapper for horizontal layout */
+.service-button .icon-wrapper {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+/* Larger text that wraps properly */
+.service-button .service-name {
+  /* font-size: 112px; */
+  text-align: left;
+  line-height: 1.2;
+  margin-top: 0;
+  align-self: center;
+  flex-grow: 1;
+}
+
+.service-button {
+  min-height: 180px !important;
+}
+
+/* Adjust active state for horizontal layout */
+.service-button.active .icon-wrapper {
+  transform: scale(1.1) translateY(0);
+}
+
+/* Media query for larger screens */
+@media (min-height: 1200px) {
+  .service-button .service-name {
+    font-size: 60px;
+  }
+
+  .service-button {
+    gap: 25px;
+    padding: 25px 30px;
+  }
+}
+
+/* Adjust services grid to fit the new layout */
+.services-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.balance-info {
+  margin: 2px 1px !important;
+}

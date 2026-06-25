@@ -1,0 +1,109 @@
+.secondary-control-button {
+  font-size: 65px !important;
+  height: 180px !important;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  * {
+    pointer-events: none;
+  }
+}
+
+.pause-button {
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.pause-button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: red !important;
+  color: #888;
+  pointer-events: none;
+}
+
+.pause-button-running {
+  background-color: #f9ca24 !important;
+  color: #000 !important;
+  font-weight: bold;
+
+  &:hover:not(:disabled) {
+    background-color: #f0b300 !important;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.pause-button-paused {
+  background-color: red !important;
+  color: white !important;
+  font-weight: bold;
+
+  &:hover:not(:disabled) {
+    background-color: #aa0000 !important;
+  }
+
+  &:active {
+    background-color: darkred !important;
+    transform: scale(0.96);
+  }
+}
+
+/* .secondary-control-button {
+  font-size: 65px !important;
+  height: 180px !important;
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  user-select: none;
+}
+
+.pause-button {
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.pause-button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: red !important;
+  color: #888;
+  pointer-events: none;
+}
+
+.pause-button-running {
+  background-color: #f9ca24 !important;
+  color: #000 !important;
+  font-weight: bold;
+}
+
+.pause-button-paused {
+  background-color: red !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.pause-button-running:hover:not(:disabled) {
+  background-color: #f0b300 !important;
+}
+
+.pause-button-paused:hover:not(:disabled) {
+  background-color: #555 !important;
+} */
